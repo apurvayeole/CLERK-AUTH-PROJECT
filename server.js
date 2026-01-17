@@ -80,11 +80,30 @@ app.get("/protected", requireAuth, (req, res) => {
   });
 });
 
+app.get("/user-dashboard", requireAuth, (req, res) => {
+  res.json({
+    message: "Welcome user",
+    user: req.user,
+  });
+});
+
+app.get(
+  "/admin-dashboard",
+  requireAuth,
+  requireRole("admin"),
+  (req, res) => {
+    res.json({
+      message: "Welcome admin",
+      user: req.user,
+    });
+  }
+);
+
 const token = jwt.sign(
   {
     sub: "user_123",
     email: "user@example.com",
-    role: "user", // try changing this later
+    role: "admin", // try changing this later
   },
   SECRET,
   { expiresIn: "1m" }
